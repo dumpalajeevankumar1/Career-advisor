@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>School Learning Path</title>
+<style>
+body { font-family:'Poppins',sans-serif; background:#0f172a; color:#fff; margin:0; padding:0; }
+.container { max-width: 700px; margin: 40px auto; background:#1e293b; padding:30px; border-radius:16px; }
+h1{text-align:center;margin-bottom:10px;}
+p{text-align:center;color:#ccc;margin-bottom:30px;}
+input { width:100%; padding:10px; border:none; border-radius:6px; margin-bottom:20px; background:#111827; color:#fff; }
+button { background:#2563eb; color:#fff; border:none; padding:10px 20px; border-radius:6px; cursor:pointer; }
+button:hover{ background:#1d4ed8; }
+.output { background:#0f172a; padding:20px; border-radius:10px; margin-top:20px; white-space:pre-wrap; }
+.error { color:#f87171; margin-top:10px; font-weight:600; text-align:center; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>📚 Your Personalized Learning Path</h1>
+  <p>Click below to generate your learning roadmap!</p>
+
+  <label>Student Name:</label>
+  <input type="text" id="studentName" readonly>
+
+  <label>Class / Grade (1-10):</label>
+  <input type="text" id="classInput" readonly>
+
+  <label>Quiz Score (0-20):</label>
+  <input type="text" id="quizScore" readonly>
+
+  <button id="getPathBtn">Get Learning Path</button>
+
+  <div class="error" id="errorMsg"></div>
+  <div class="output" id="output"></div>
+
+  <!-- Pass data safely from Django view -->
+  <script type="application/json" id="student-data-json">{{ student_data|safe }}</script>
+</div>
+
+<script>
+const studentData = JSON.parse(document.getElementById('student-data-json').textContent || '{}');
+const nameInput = document.getElementById("studentName");
+const classInput = document.getElementById("classInput");
+const quizInput = document.getElementById("quizScore");
+const btn = document.getElementById("getPathBtn");
+const output = document.getElementById("output");
+const errorMsg = document.getElementById("errorMsg");
+
+// Fill inputs
+nameInput.value = studentData.name || '';
+classInput.value = studentData.grade || '';
+quizInput.value = studentData.quiz_score || '';
+
+// Handle button click
+btn.addEventListener("click", async () => {
+    errorMsg.textContent = '';
+    output.textContent = '';
+
+    const name = nameInput.value.trim();
+    const grade = classInput.value.trim();
+    const score = quizInput.value.trim();
+
+    if(!name || !grade || !score){
+        errorMsg.textContent = "⚠️ Missing quiz score or class data! Please complete your profile first.";
+        return;
+    }
+
+    output.textContent = "🕐 Generating your learning path...";
+
+    const payload = { student_name: name, quiz_result: { score: score, grade: grade } };
+
+    try {
+        const res = await fetch("/api/gemini_learning_path/", {
+            method: "POST",
+            headers: { 
+                "Content-Type": "application/json",
+                "X-CSRFToken": getCookie("csrftoken")
+            },
+            body: JSON.stringify(payload)
+        });
+
+        if(!res.ok) throw new Error("Network response not ok");
+        const data = await res.json();
+
+        if(data.error){
+            errorMsg.textContent = "⚠️ " + data.error;
+            output.textContent = '';
+            return;
+        }
+
+        output.textContent = data.reply || "⚠️ AI service did not return any content.";
+    } catch(err){
+        console.error(err);
+        errorMsg.textContent = "⚠️ Network error or AI service unavailable. Please try again.";
+        output.textContent = '';
+    }
+});
+
+// CSRF helper
+function getCookie(name){
+    let cookieValue = null;
+    if(document.cookie && document.cookie !== ""){
+        document.cookie.split(";").forEach(cookie=>{
+            cookie = cookie.trim();
+            if(cookie.startsWith(name+"=")) cookieValue = decodeURIComponent(cookie.substring(name.length+1));
+        });
+    }
+    return cookieValue;
+}
+</script>
+
+</body>
+</html>

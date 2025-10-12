@@ -47,7 +47,8 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'backend', 
+    'backend',
+    'rest_framework', 'corsheaders',
 ]
 
 MIDDLEWARE = [
@@ -58,6 +59,7 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    'corsheaders.middleware.CorsMiddleware',
 ]
 
 ROOT_URLCONF = 'backend.urls'
@@ -135,3 +137,14 @@ STATICFILES_DIRS = [
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+
+OPENAI_API_KEY = os.getenv("OPENAI_API_KEY", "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")
+
+CORS_ALLOW_ALL_ORIGINS = True
+
+# Load environment variables
+load_dotenv()
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
+if not GEMINI_API_KEY:
+    raise ValueError("Gemini API key missing or invalid.")

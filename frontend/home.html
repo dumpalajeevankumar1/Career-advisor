@@ -1,413 +1,172 @@
 {% load static %}
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Career Advisor</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
-    <style>
-        /* General body and layout */
-        body {
-            font-family: 'Poppins', sans-serif;
-            margin: 0;
-            padding: 0;
-            background-color: #eef5ff;
-            color: #333;
-            display: flex;
-            flex-direction: column;
-            min-height: 100vh;
-        }
+<meta charset="UTF-8">
+<title>Career Advisor</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+<style>
+:root {
+    --primary-color: #4a69bd;
+    --secondary-color: #6a85b6;
+    --main-bg: #eef5ff;
+    --card-bg: rgba(255,255,255,0.85);
+    --text-color-dark: #2c3e50;
+    --text-color-light: #ecf0f1;
+    --shadow-subtle: 0 6px 15px rgba(0,0,0,0.08);
+    --shadow-lift: 0 20px 40px rgba(0,0,0,0.15);
+    --transition-speed: 0.3s;
+}
 
-        /* The main content area that gets pushed over by the sidebar */
-        .main-content-wrapper {
-            display: flex;
-            flex: 1;
-            transition: transform 0.3s ease-in-out;
-            will-change: transform;
-        }
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    background-color: var(--main-bg);
+    color: var(--text-color-dark);
+    display: grid;
+    grid-template-areas:
+        "header header"
+        "sidebar main"
+        "footer footer";
+    grid-template-columns: 0px 1fr;
+    grid-template-rows: auto 1fr auto;
+    min-height: 100vh;
+    transition: grid-template-columns var(--transition-speed) ease-in-out;
+}
 
-        /* This class will be added to the body to trigger the slide effect */
-        body.sidebar-open .main-content-wrapper {
-            transform: translateX(260px); /* Pushes the main content over */
-        }
+body.sidebar-open { grid-template-columns: 260px 1fr; }
 
-        /* Header */
-        header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 20px 50px;
-            background: linear-gradient(90deg, #6a85b6 0%, #bac8e0 100%);
-            color: white;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-            z-index: 101;
-        }
-        .header-left {
-            display: flex;
-            align-items: center;
-            gap: 20px;
-        }
-        .menu-btn {
-            background: none;
-            border: none;
-            color: white;
-            font-size: 2rem;
-            cursor: pointer;
-            line-height: 1;
-        }
-        header h1 {
-            margin: 0;
-            font-size: 2rem;
-            font-weight: 700;
-        }
-        .profile-btn {
-            padding: 12px;
-            background-color: #ffffff;
-            border: none;
-            border-radius: 50%;
-            cursor: pointer;
-            transition: transform 0.2s, box-shadow 0.2s;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        .profile-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
-        }
-        .profile-btn img {
-            height: 25px;
-            width: 25px;
-        }
+header {
+    grid-area: header;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 3rem;
+    background: linear-gradient(90deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    color: var(--text-color-light);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 101;
+}
 
-        /* Left Sidebar - now positioned outside the sliding content */
-        .left-sidebar {
-            width: 260px;
-            background-color: #202123;
-            color: white;
-            display: flex;
-            flex-direction: column;
-            position: fixed;
-            left: 0;
-            top: 0;
-            bottom: 0;
-            z-index: 100;
-            transform: translateX(-100%); /* Initially off-screen */
-            transition: transform 0.3s ease-in-out;
-            box-shadow: 4px 0 10px rgba(0, 0, 0, 0.2);
-        }
-        .left-sidebar.active {
-            transform: translateX(0); /* Slides into view */
-        }
-        .sidebar-header {
-            padding: 20px;
-            display: flex;
-            justify-content: flex-end;
-        }
-        .close-btn {
-            background: none;
-            border: none;
-            color: white;
-            font-size: 1.5rem;
-            cursor: pointer;
-        }
-        .sidebar-nav {
-            flex: 1;
-            padding: 20px 0;
-        }
-        .sidebar-nav a {
-            display: block;
-            padding: 15px 20px;
-            color: #bac8e0;
-            text-decoration: none;
-            font-weight: 600;
-            transition: background-color 0.2s;
-        }
-        .sidebar-nav a:hover {
-            background-color: #3b3c3f;
-        }
-        .sidebar-footer-nav {
-            padding: 20px;
-            border-top: 1px solid #444;
-        }
-        .sidebar-footer-nav a {
-            display: block;
-            padding: 10px 0;
-            color: #bac8e0;
-            text-decoration: none;
-            transition: color 0.2s;
-        }
-        .sidebar-footer-nav a:hover {
-            color: white;
-        }
+.header-left { display:flex; align-items:center; gap:1.2rem; }
+.menu-btn { background:none; border:none; color:#fff; font-size:2rem; cursor:pointer; }
+header h1 { margin:0; font-size:1.8rem; font-weight:700; }
 
-        /* Right Dashboard */
-        .right-sidebar {
-            width: 280px;
-            background-color: #f0f0f5;
-            box-shadow: -4px 0 10px rgba(0, 0, 0, 0.1);
-            padding: 20px;
-            overflow-y: auto;
-            flex-shrink: 0;
-        }
-        .right-sidebar h2 {
-            font-size: 1.2rem;
-            color: #6a85b6;
-            border-bottom: 2px solid #ddd;
-            padding-bottom: 10px;
-            margin-bottom: 20px;
-        }
+/* Profile Dropdown */
+.profile-dropdown { position: relative; }
+.profile-btn { background:#fff; border:none; border-radius:50%; padding:0.6rem; cursor:pointer; font-size:1.5rem; color:var(--primary-color); }
+.profile-menu { display:none; position:absolute; top:60px; right:0; width:200px; background:#fff; border-radius:10px; box-shadow:0 5px 15px rgba(0,0,0,0.15); z-index:200; }
+.profile-menu.active { display:block; }
+.profile-menu a { display:flex; align-items:center; gap:10px; padding:12px 15px; color:var(--text-color-dark); text-decoration:none; font-weight:500; }
+.profile-menu a:hover { background:#f0f0f5; color:var(--primary-color); }
+.profile-menu a.dashboard-link { background-color:#e6f0ff; color:var(--primary-color); border-bottom:1px solid #ddd; }
 
-        /* Main Content in the middle */
-        .main-content {
-            flex: 1;
-            padding: 20px 40px;
-            overflow-y: auto;
-        }
+/* Sidebar */
+.left-sidebar {
+    grid-area: sidebar;
+    width: 260px;
+    background-color: var(--text-color-dark);
+    color:white;
+    display:flex; flex-direction:column;
+    position: fixed; top:0; bottom:0; left:0;
+    transform:translateX(-100%);
+    transition: transform var(--transition-speed) ease-in-out;
+    z-index:100;
+}
+body.sidebar-open .left-sidebar { transform:translateX(0);}
+.sidebar-header { display:flex; justify-content:flex-end; padding:1rem; }
+.close-btn { background:none; border:none; color:#fff; font-size:1.5rem; cursor:pointer; }
+.sidebar-nav { flex:1; padding:20px 0; }
+.sidebar-nav a { display:flex; align-items:center; gap:12px; color:#ddd; padding:12px 25px; text-decoration:none; border-left:4px solid transparent; transition:all 0.3s; }
+.sidebar-nav a:hover, .sidebar-nav a.active { background:rgba(255,255,255,0.1); color:#fff; border-left:4px solid var(--primary-color);}
+.sidebar-footer-nav { border-top:1px solid rgba(255,255,255,0.2); padding:1rem 0; }
+.sidebar-footer-nav a { display:flex; align-items:center; gap:10px; padding:12px 25px; color:#ccc; text-decoration:none; transition:all 0.3s; }
+.sidebar-footer-nav a:hover { background:rgba(255,255,255,0.1); color:#fff; }
 
-        .container {
-            max-width: 100%;
-            margin: 60px auto;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 30px;
-        }
+/* Main content */
+.main-content-wrapper { grid-area: main; }
+.main-content { padding:2rem 3rem; max-width:1200px; margin:0 auto; }
+.main-content h1 { color:var(--primary-color); font-weight:700; font-size:2.2rem; margin-bottom:0.5rem; }
+.container { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:2.5rem; margin:3rem 0; }
+.card { background:var(--card-bg); backdrop-filter:blur(12px); border-radius:20px; padding:2.5rem; text-align:center; text-decoration:none; color:var(--text-color-dark); box-shadow: var(--shadow-subtle); transition:transform var(--transition-speed), box-shadow var(--transition-speed);}
+.card:hover { transform:translateY(-8px); box-shadow: var(--shadow-lift);}
+.card-icon { font-size:2.5rem; margin-bottom:1rem; color:var(--primary-color); opacity:0.8; }
+.card h2 { font-size:1.5rem; font-weight:600; margin:0; }
+.card p { font-size:0.9rem; color:#555; margin-top:0.5rem; }
 
-        /* Card styles */
-        .card {
-            background-color: white;
-            padding: 40px;
-            border-radius: 15px;
-            text-align: center;
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
-            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s;
-            cursor: pointer;
-            text-decoration: none;
-            color: #333;
-            position: relative;
-            overflow: hidden;
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
-        }
-        .card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(255, 255, 255, 0.8);
-            backdrop-filter: blur(5px);
-            z-index: 1;
-            transition: background 0.3s ease;
-        }
-        .card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
-        }
-        .card:hover::before {
-            background: rgba(255, 255, 255, 0.5);
-        }
-        .card-content {
-            position: relative;
-            z-index: 2;
-        }
-        .card h2 {
-            margin-top: 0;
-            font-size: 1.5rem;
-            font-weight: 700;
-        }
-        .card p {
-            font-size: 1rem;
-            color: #555;
-            line-height: 1.5;
-        }
-        #career-guide-card {
-            background-image: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%);
-        }
-        #quiz-card {
-            background-image: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
-        }
-        #college-compass-card {
-            background-image: linear-gradient(135deg, #ffc0cb 0%, #ff8c94 100%);
-        }
-        #passion-hub-card {
-            background-image: linear-gradient(135deg, #f6d365 0%, #fda085 100%);
-        }
-        #brain-breaks-card {
-            background-image: linear-gradient(135deg, #c4e48b 0%, #90d5a3 100%);
-        }
-        #skill-up-card {
-            background-image: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
-        }
-
-        /* Footer styles */
-        footer {
-            background-color: #202123;
-            color: #bac8e0;
-            padding: 40px 50px;
-            font-size: 0.9rem;
-            box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.1);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 20px;
-        }
-        footer .footer-section {
-            display: flex;
-            flex-direction: column;
-        }
-        footer h3 {
-            color: white;
-            font-size: 1.1rem;
-            margin-top: 0;
-            margin-bottom: 10px;
-        }
-        footer a {
-            color: #bac8e0;
-            text-decoration: none;
-            margin-bottom: 5px;
-            transition: color 0.2s;
-        }
-        footer a:hover {
-            color: white;
-        }
-        .footer-bottom {
-            width: 100%;
-            text-align: center;
-            margin-top: 20px;
-            border-top: 1px solid #444;
-            padding-top: 20px;
-        }
-    </style>
+/* Footer */
+footer { grid-area:footer; background:var(--text-color-dark); color:var(--text-color-light); padding:2.5rem 3rem; text-align:center; font-size:0.9rem; border-top:5px solid var(--primary-color); }
+</style>
 </head>
+
 <body>
-    <header>
-        <div class="header-left">
-            <button class="menu-btn" onclick="toggleSidebar()">☰</button>
-            <h1>Career Advisor</h1>
-        </div>
-        <a class="profile-btn" href="{% url 'user_profile' %}">
-            <img src="{% static 'images/user-icon.svg' %}" alt="User Profile Icon">
-        </a>
-    </header>
-
-    <div class="left-sidebar" id="left-sidebar">
-        <div class="sidebar-header">
-            <button class="close-btn" onclick="toggleSidebar()">✕</button>
-        </div>
-        <div class="sidebar-nav">
-            <a href="{% url 'quiz_page' %}">Quiz</a>
-            <a href="{% url 'career_guide' %}">Career Guide</a>
-            <a href="#">Learning Plan</a>
-            <a href="#">College Compass</a>
-            <a href="#">Passion Hub</a>
-            <a href="#">Brain Breaks</a>
-            <a href="#">Skill Up</a>
-        </div>
-        <div class="sidebar-footer-nav">
-            <a href="#">Settings</a>
-            <a href="#">Help</a>
-            <a href="#">Log Out</a>
+<header>
+    <div class="header-left">
+        <button class="menu-btn" onclick="toggleSidebar()"><i class="bi bi-list"></i></button>
+        <h1>Career Advisor</h1>
+    </div>
+    <div class="profile-dropdown">
+        <button class="profile-btn" onclick="toggleProfileMenu()"><i class="bi bi-person-circle"></i></button>
+        <div class="profile-menu" id="profileMenu">
+            <a href="#" class="dashboard-link"><i class="bi bi-grid-fill"></i> Dashboard</a>
+            <a href="#"><i class="bi bi-person-circle"></i> My Profile</a> 
+            <a href="#"><i class="bi bi-gear"></i> Settings</a>
+            <a href="#"><i class="bi bi-box-arrow-right"></i> Logout</a>
         </div>
     </div>
+</header>
 
-    <div class="main-content-wrapper">
-        <div class="main-content">
-            <div class="container">
-                <a href="{% url 'career_guide' %}" class="card" id="career-guide-card">
-                    <div class="card-content">
-                        <h2>Career Guide</h2>
-                        <p>Get personalized career guidance with our chatbot.</p>
-                    </div>
-                </a>
-                <a href="{% url 'quiz_page' %}" class="card" id="quiz-card">
-                    <div class="card-content">
-                        <h2>Quiz</h2>
-                        <p>Test your skills and discover suitable career paths.</p>
-                    </div>
-                </a>
-                <a href="#" class="card">
-                    <div class="card-content">
-                        <h2>Learning Plan</h2>
-                        <p>Get a personalized roadmap to achieve your career goals.</p>
-                    </div>
-                </a>
-                <a href="#" class="card" id="college-compass-card">
-                    <div class="card-content">
-                        <h2>College Compass</h2>
-                        <p>Navigate your way to the perfect college.</p>
-                    </div>
-                </a>
-                <a href="#" class="card" id="passion-hub-card">
-                    <div class="card-content">
-                        <h2>Passion Hub</h2>
-                        <p>Explore your interests beyond the classroom.</p>
-                    </div>
-                </a>
-                <a href="#" class="card" id="brain-breaks-card">
-                    <div class="card-content">
-                        <h2>Brain Breaks</h2>
-                        <p>Take a break and recharge with fun games.</p>
-                    </div>
-                </a>
-                <a href="#" class="card" id="skill-up-card">
-                    <div class="card-content">
-                        <h2>Skill Up</h2>
-                        <p>Find courses to boost your knowledge and abilities.</p>
-                    </div>
-                </a>
-            </div>
-        </div>
-        <div class="right-sidebar">
-            <h2>Your Dashboard</h2>
-            <p>Welcome back! This is where you'll see your recent activity and progress at a glance.</p>
+<div class="left-sidebar" id="left-sidebar">
+    <div class="sidebar-header"><button class="close-btn" onclick="toggleSidebar()">✕</button></div>
+    <div class="sidebar-nav">
+        <a href="{% url 'learning_path' %}"><i class="bi bi-map"></i> Learning Plan</a>
+        <a href="{% url 'career_guide' %}"><i class="bi bi-briefcase"></i> Career Guide</a>
+        <a href="{% url 'college_compass' %}"><i class="bi bi-compass"></i> College Compass</a>
+        <a href="#"><i class="bi bi-heart"></i> Passion Hub</a>
+        <a href="#"><i class="bi bi-joystick"></i> Brain Breaks</a>
+        <a href="#"><i class="bi bi-lightning-charge"></i> Skill Up</a>
+        <a href="{% url 'quiz_page' %}"><i class="bi bi-question-circle"></i> Quiz</a>
+    </div>
+    <div class="sidebar-footer-nav">
+        <a href="#"><i class="bi bi-info-circle"></i> Help</a>
+        <a href="#"><i class="bi bi-box-arrow-right"></i> Log Out</a>
+    </div>
+</div>
+
+<div class="main-content-wrapper">
+    <div class="main-content">
+        <h1>Your Personalized Learning Modules</h1>
+        <p>A simple path from interests to career success. Click a card to start exploring!</p>
+        <div class="container">
+            <a href="{% url 'career_guide' %}" class="card" id="career-guide-card"><i class="bi bi-briefcase-fill card-icon"></i><h2>Career Guide</h2><p>AI recommends high-potential career paths and academic routes.</p></a>
+            <a href="{% url 'quiz_page' %}" class="card" id="quiz-card"><i class="bi bi-question-circle-fill card-icon"></i><h2>AI Skill Quiz</h2><p>Smart quizzes analyze your strengths, interests, and preferences.</p></a>
+            <a href="#" class="card" id="college-compass-card"><i class="bi bi-compass-fill card-icon"></i><h2>College Compass</h2><p>Guidance for entrance exams, subjects, and future study plans.</p></a>
+            <a href="#" class="card" id="passion-hub-card"><i class="bi bi-person-check-fill card-icon"></i><h2>Dynamic Profile</h2><p>Captures study habits, goals, and parental permissions.</p></a>
+            <a href="#" class="card" id="brain-breaks-card"><i class="bi bi-controller card-icon"></i><h2>Enjoy Gap (Breaks)</h2><p>Ensures stress-free, engaging, and balanced learning.</p></a>
+            <a href="#" class="card" id="skill-up-card"><i class="bi bi-lightbulb-fill card-icon"></i><h2>Resource Guide</h2><p>Curated study materials, courses, and growth activities.</p></a>
         </div>
     </div>
+</div>
 
-    <footer>
-        <div class="footer-section">
-            <h3>About Career Advisor</h3>
-            <p>Your guide to a brighter professional future.</p>
-        </div>
-        <div class="footer-section">
-            <h3>Contact Us</h3>
-            <p>Email: <a href="mailto:info@careeradvisor.com">info@careeradvisor.com</a></p>
-            <p>Phone: (123) 456-7890</p>
-        </div>
-        <div class="footer-section">
-            <h3>Quick Links</h3>
-            <a href="#">Privacy Policy</a>
-            <a href="#">Terms of Service</a>
-            <a href="#">FAQ</a>
-        </div>
-        <div class="footer-bottom">
-            <p>&copy; <span id="current-year"></span> Career Advisor. All Rights Reserved. | <span id="current-time"></span></p>
-        </div>
-    </footer>
+<footer>
+    <p>&copy; <span id="current-year"></span> Career Advisor. All Rights Reserved.</p>
+    <p><a href="#">Privacy Policy</a> | <a href="#">Terms</a> | <a href="#">Contact</a></p>
+</footer>
 
-    <script>
-        function toggleSidebar() {
-            const body = document.body;
-            const sidebar = document.getElementById('left-sidebar');
-            body.classList.toggle('sidebar-open');
-            sidebar.classList.toggle('active');
-        }
-
-        function updateTime() {
-            const now = new Date();
-            const year = now.getFullYear();
-            const timeString = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-            document.getElementById('current-year').textContent = year;
-            document.getElementById('current-time').textContent = timeString;
-        }
-
-        // Update the time every second
-        setInterval(updateTime, 1000);
-        
-        // Initial call to set the time immediately
-        updateTime();
-    </script>
+<script>
+function toggleSidebar(){ document.body.classList.toggle('sidebar-open'); }
+function toggleProfileMenu(){ document.getElementById('profileMenu').classList.toggle('active'); }
+window.onclick=function(event){
+    if(!event.target.matches('.profile-btn, .profile-btn *, .dashboard-link')){
+        const dropdown=document.getElementById('profileMenu');
+        if(dropdown.classList.contains('active')) dropdown.classList.remove('active');
+    }
+}
+document.getElementById('current-year').textContent = new Date().getFullYear();
+</script>
 </body>
 </html>

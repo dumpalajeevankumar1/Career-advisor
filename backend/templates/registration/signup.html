@@ -1,0 +1,236 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modern Student Onboarding</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+    --primary-color: #007bff;
+    --light-primary: #e6f2ff;
+    --success-color: #28a745;
+    --error-color: #dc3545;
+    --light-grey: #f8f9fa;
+    --grey: #6c757d;
+    --dark: #343a40;
+    --border-color: #dee2e6;
+}
+body { font-family: 'Poppins', sans-serif; background-color: var(--light-grey); display:flex; justify-content:center; align-items:center; min-height:100vh; margin:0; color: var(--dark); }
+.onboarding-container { background:white; padding:2.5rem; border-radius:12px; box-shadow:0 8px 30px rgba(0,0,0,0.1); width:100%; max-width:600px; overflow:hidden; }
+h2 { text-align:center; margin-top:0; margin-bottom:1rem; font-weight:600; }
+h3 { margin-top:0; margin-bottom:1.5rem; color: var(--primary-color); font-weight:500; }
+h4 { font-weight:500; margin-bottom:0.5rem; margin-top:1rem; }
+.progress-bar { display:flex; justify-content:space-between; list-style:none; padding:0; margin-bottom:2rem; }
+.progress-bar .step { flex:1; text-align:center; position:relative; font-size:0.9em; color: var(--grey); font-weight:500; }
+.progress-bar .step .dot { height:25px; width:25px; border-radius:50%; background:#fff; border:2px solid var(--border-color); margin:0 auto 5px; transition: all 0.3s ease; }
+.progress-bar .step.active .dot { border-color: var(--primary-color); background: var(--primary-color); }
+.progress-bar .step:not(:last-child)::after { content:''; height:2px; width:calc(100% - 30px); background: var(--border-color); position:absolute; top:11px; left:calc(50% + 15px); transition: all 0.3s ease; }
+.progress-bar .step.active:not(:last-child)::after { background: var(--primary-color); }
+.form-step { display:none; animation:fadeIn 0.5s; }
+.form-step.active { display:block; }
+.form-group { margin-bottom:1.2rem; }
+input[type="text"], input[type="email"], input[type="password"], input[type="date"], input[type="number"], select { width:100%; padding:12px; border:1px solid var(--border-color); border-radius:8px; box-sizing:border-box; font-family:'Poppins', sans-serif; font-size:1rem; }
+input:focus, select:focus { outline:none; border-color: var(--primary-color); box-shadow:0 0 0 2px var(--light-primary); }
+.checkbox-group label { display:inline-block; margin-right:15px; cursor:pointer; }
+input[type="checkbox"] { margin-right:5px; }
+.button-group { display:flex; justify-content:space-between; margin-top:2rem; }
+button { padding:12px 25px; border:none; border-radius:8px; background: var(--primary-color); color:white; font-size:1rem; font-weight:500; cursor:pointer; transition: background-color 0.3s, transform 0.1s; }
+button.secondary { background: var(--light-grey); color: var(--dark); border:1px solid var(--border-color); }
+button:hover:not(:disabled) { background:#0056b3; }
+button.secondary:hover:not(:disabled) { background:#e2e6ea; }
+button:active:not(:disabled) { transform:scale(0.98); }
+button:disabled { background:#a0caff; cursor:not-allowed; }
+.message { padding:10px; margin-top:1rem; border-radius:8px; text-align:center; font-size:0.9em; display:none; }
+.message.success { background: var(--success-color); color:white; }
+.message.error { background: var(--error-color); color:white; }
+@keyframes fadeIn { from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:translateY(0);} }
+</style>
+</head>
+<body>
+
+<div class="onboarding-container">
+<h2>Student Onboarding</h2>
+
+<ul class="progress-bar">
+    <li class="step active"><div class="dot"></div>Signup</li>
+    <li class="step"><div class="dot"></div>Quiz</li>
+    <li class="step"><div class="dot"></div>Interests</li>
+</ul>
+
+<!-- Step 1 -->
+<div class="form-step active" id="step1">
+<h3>Signup Information</h3>
+<form id="signupForm">
+    <div class="form-group"><input type="text" name="username" placeholder="Full Name" required></div>
+    <div class="form-group"><input type="email" name="email" placeholder="Email Address" required></div>
+    <div class="form-group"><input type="password" name="password" placeholder="Create Password" required></div>
+    <div class="form-group"><input type="date" name="dob" required></div>
+    <div class="form-group">
+        <select name="student_class" id="student_class" required>
+            <option value="">Select Class</option>
+            <option value="1">Class 1</option>
+            <option value="2">Class 2</option>
+            <option value="3">Class 3</option>
+            <option value="4">Class 4</option>
+            <option value="5">Class 5</option>
+            <option value="6">Class 6</option>
+            <option value="7">Class 7</option>
+            <option value="8">Class 8</option>
+            <option value="9">Class 9</option>
+            <option value="10">Class 10</option>
+        </select>
+    </div>
+    <div class="form-group" id="board-group" style="display:none;">
+        <select name="board" id="board">
+            <option value="">Select Board</option>
+            <option value="CBSE">CBSE</option>
+            <option value="SSC">SSC</option>
+        </select>
+    </div>
+    <div class="button-group">
+        <button type="submit">Next</button>
+    </div>
+</form>
+</div>
+
+<!-- Step 2: Quiz -->
+<div class="form-step" id="step2">
+<h3>Quick Quiz</h3>
+<form id="quizForm">
+    <div id="quiz-questions"></div>
+    <div class="button-group">
+        <button type="button" class="secondary back-btn">Back</button>
+        <button type="submit">Next</button>
+    </div>
+</form>
+</div>
+
+<!-- Step 3: Skills -->
+<div class="form-step" id="step3">
+<h3>Skills & Interests</h3>
+<form id="skillsForm">
+    <div class="checkbox-group">
+        <h4>Your Skills:</h4>
+        <label><input type="checkbox" name="skills" value="Coding"> Coding</label>
+        <label><input type="checkbox" name="skills" value="Drawing"> Drawing</label>
+        <label><input type="checkbox" name="skills" value="Sports"> Sports</label>
+    </div>
+     <div class="checkbox-group">
+        <h4>Your Interests:</h4>
+        <label><input type="checkbox" name="interests" value="Science"> Science</label>
+        <label><input type="checkbox" name="interests" value="Arts"> Arts</label>
+        <label><input type="checkbox" name="interests" value="Commerce"> Commerce</label>
+    </div>
+    <div class="button-group">
+        <button type="button" class="secondary back-btn">Back</button>
+        <button type="submit">Finish</button>
+    </div>
+</form>
+</div>
+
+<div class="message" id="message-box"></div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const state = { currentStep:0, studentId:null, classBoard:null };
+    const steps = document.querySelectorAll('.form-step');
+    const progressSteps = document.querySelectorAll('.progress-bar .step');
+    const messageBox = document.getElementById('message-box');
+
+    const updateStepView = () => {
+        steps.forEach((s,i)=>s.classList.toggle('active',i===state.currentStep));
+        progressSteps.forEach((s,i)=>s.classList.toggle('active',i<=state.currentStep));
+    }
+    const goToStep=(i)=>{state.currentStep=i; updateStepView();}
+    document.querySelectorAll('.back-btn').forEach(btn=>btn.addEventListener('click',()=>goToStep(state.currentStep-1)));
+
+    const showMessage=(msg,type='error')=>{messageBox.textContent=msg; messageBox.className=`message ${type}`; messageBox.style.display='block';}
+    const hideMessage=()=>{messageBox.style.display='none';}
+
+    const handleFormSubmit=async(form,url,dataBuilder,successCallback)=>{
+        const btn=form.querySelector('button[type="submit"]');
+        const original=btn.textContent;
+        hideMessage();
+        btn.disabled=true;
+        btn.textContent='Saving...';
+        try{
+            const data=dataBuilder(form);
+            await new Promise(r=>setTimeout(r,500));
+            successCallback(data);
+        }catch(err){ showMessage(err.message||'Error'); }
+        finally{ btn.disabled=false; btn.textContent=original; }
+    }
+
+    // Step1: Signup
+    const classSelect=document.getElementById('student_class');
+    const boardGroup=document.getElementById('board-group');
+    classSelect.addEventListener('change', function(){
+        boardGroup.style.display=this.value ? 'block' : 'none';
+    });
+
+    document.getElementById('signupForm').addEventListener('submit', e=>{
+        e.preventDefault();
+        handleFormSubmit(e.target,'/signup/', form=>{
+            const fd=Object.fromEntries(new FormData(form).entries());
+            state.studentId=Date.now();
+            state.classBoard=fd.student_class+'_'+fd.board;
+            return fd;
+        }, result=>{
+            showMessage('Signup successful!','success');
+            setTimeout(()=>{ hideMessage(); goToStep(1); generateQuiz(); },500);
+        });
+    });
+
+    // Generate 20 questions (1CBSE,1SSC,...10CBSE,10SSC)
+    const quizQuestionsData = [];
+    for(let c=1;c<=10;c++){
+        quizQuestionsData.push({question:`Class ${c} CBSE: ${c}+${c}?`, answer:(c+c)});
+        quizQuestionsData.push({question:`Class ${c} SSC: ${c}*2?`, answer:(c*2)});
+    }
+    const generateQuiz=()=>{
+        const container=document.getElementById('quiz-questions');
+        container.innerHTML='';
+        quizQuestionsData.forEach((q,i)=>{
+            const div=document.createElement('div');
+            div.className='form-group';
+            div.innerHTML=`<label>${i+1}. ${q.question}</label><input type="number" name="q${i+1}" required>`;
+            container.appendChild(div);
+        });
+    }
+
+    // Step2: Quiz
+    document.getElementById('quizForm').addEventListener('submit', e=>{
+        e.preventDefault();
+        handleFormSubmit(e.target,'/submit_quiz/', form=>{
+            const fd=new FormData(form);
+            let score=0;
+            quizQuestionsData.forEach((q,i)=>{
+                if(parseInt(fd.get('q'+(i+1)))===q.answer) score++;
+            });
+            return { student_id: state.studentId, score };
+        }, result=>{
+            showMessage('Quiz completed!','success');
+            setTimeout(()=>{ hideMessage(); goToStep(2); },500);
+        });
+    });
+
+    // Step3: Skills
+    document.getElementById('skillsForm').addEventListener('submit', e=>{
+        e.preventDefault();
+        handleFormSubmit(e.target,'/save_skills/', form=>{
+            const fd=new FormData(form);
+            return { student_id: state.studentId, skills:fd.getAll('skills'), interests:fd.getAll('interests') };
+        }, result=>{
+            showMessage('Profile complete!','success');
+            setTimeout(()=>{ alert("Redirecting to dashboard!"); },500);
+        });
+    });
+});
+</script>
+</body>
+</html>

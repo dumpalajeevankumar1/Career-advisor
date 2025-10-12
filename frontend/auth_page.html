@@ -1,198 +1,145 @@
-{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>Career Advisor - Login/Signup</title>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap" rel="stylesheet">
-  <style>
-    body {
-      margin: 0;
-      font-family: 'Nunito', sans-serif;
-      height: 100vh;
-      display: flex;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to Our Website</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* --- Basic Reset & Font --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-    /* Left side with image */
-    .left-side {
-      flex: 1;
-      background: url("{% static 'imgs/1.jpg' %}") no-repeat center center;
-      background-size: cover;
-    }
+        body, html {
+            height: 100%;
+            font-family: 'Poppins', sans-serif;
+        }
 
-    /* Right side with auth box */
-    .right-side {
-      flex: 1;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      background: #ffffff;
-    }
+        /* --- Hero Container for Background Image --- */
+        .hero-container {
+            height: 100vh; /* Full viewport height */
+            width: 100%;
+            
+            /* Replace 'https://images.unsplash.com/photo-1491895200222-0fc4a4c35e18?q=80&w=1974' 
+               with the URL of your desired background image.
+            */
+            background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1491895200222-0fc4a4c35e18?q=80&w=1974');
+            
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            
+            /* Flexbox to arrange header and main content vertically */
+            display: flex;
+            flex-direction: column;
+            color: white;
+        }
 
-    .form-container {
-      width: 100%;
-      max-width: 380px;
-      padding: 40px 30px;
-      border-radius: 10px;
-      text-align: center;
-    }
+        /* --- Header & Navigation (Login Button) --- */
+        header {
+            width: 100%;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: flex-end; /* Pushes content to the right */
+        }
 
-    .form-container h2 {
-      font-size: 28px;
-      margin-bottom: 25px;
-      font-weight: 700;
-      color: #333;
-    }
+        .login-btn {
+            padding: 10px 25px;
+            border: 2px solid white;
+            border-radius: 50px;
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s, color 0.3s;
+        }
 
-    .form-group {
-      margin-bottom: 20px;
-      text-align: left;
-    }
+        .login-btn:hover {
+            background-color: white;
+            color: #333;
+        }
 
-    .form-group label {
-      display: block;
-      font-size: 14px;
-      margin-bottom: 6px;
-      color: #555;
-    }
+        /* --- Main Centered Content --- */
+        main {
+            /* This makes the main section grow to fill available space */
+            flex-grow: 1; 
 
-    .form-group input {
-      width: 100%;
-      padding: 12px;
-      font-size: 15px;
-      border: 1px solid #ddd;
-      border-radius: 6px;
-      outline: none;
-      transition: border-color 0.2s;
-    }
+            /* Flexbox to center the content div */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
 
-    .form-group input:focus {
-      border-color: #007bff;
-    }
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+        }
 
-    button {
-      width: 100%;
-      padding: 14px;
-      font-size: 16px;
-      font-weight: bold;
-      border: none;
-      border-radius: 6px;
-      background: #007bff;
-      color: #fff;
-      cursor: pointer;
-      margin-top: 10px;
-      transition: background 0.2s ease;
-    }
+        p {
+            font-size: 1.2rem;
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+        }
 
-    button:hover {
-      background: #0056b3;
-    }
+        .cta-button {
+            background-color: #007bff; /* A nice blue color */
+            color: white;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: background-color 0.3s, transform 0.2s;
+            display: inline-block;
+        }
 
-    .form-footer {
-      margin-top: 15px;
-      font-size: 14px;
-    }
+        .cta-button:hover {
+            background-color: #0056b3;
+            transform: translateY(-3px); /* Slight lift effect on hover */
+        }
+        
+        /* --- Responsive Adjustments --- */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            p {
+                font-size: 1rem;
+            }
+            header {
+                padding: 20px;
+            }
+        }
 
-    .form-footer a {
-      color: #007bff;
-      text-decoration: none;
-      margin: 0 5px;
-    }
-
-    .form-footer a:hover {
-      text-decoration: underline;
-    }
-
-    /* Tabs for switching */
-    .tab-buttons {
-      display: flex;
-      justify-content: center;
-      margin-bottom: 20px;
-    }
-
-    .tab-buttons button {
-      flex: 1;
-      padding: 10px;
-      font-size: 16px;
-      font-weight: bold;
-      border: none;
-      background: #f2f2f2;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-
-    .tab-buttons button.active {
-      background: #007bff;
-      color: #fff;
-    }
-  </style>
+    </style>
 </head>
 <body>
-  <div class="left-side"></div>
 
-  <div class="right-side">
-    <div class="form-container">
-      <div class="tab-buttons">
-        <button id="login-tab" class="active" onclick="showLogin()">Login</button>
-        <button id="signup-tab" onclick="showSignup()">Sign Up</button>
-      </div>
+    <div class="hero-container">
+        
+        <header>
+            <nav>
+                <a href= "{% url 'login' %}" class="login-btn">Login</a>
+            </nav>
+        </header>
 
-      <!-- Login Form -->
-      <form method="post" id="login-form">
-        {% csrf_token %}
-        <h2>Login</h2>
-        <div class="form-group">
-          <label for="id_username_login">Username</label>
-          <input type="text" name="{{ login_form.username.name }}" id="id_username_login" required>
-        </div>
-        <div class="form-group">
-          <label for="id_password_login">Password</label>
-          <input type="password" name="{{ login_form.password.name }}" id="id_password_login" required>
-        </div>
-        <button type="submit" name="login_submit">Login</button>
-        <div class="form-footer">
-          <a href="#">Forgot Password?</a> | <a href="#" onclick="showSignup()">Sign Up</a>
-        </div>
-      </form>
+        <main>
+            <div class="hero-content">
+                <h1>Unlock Your Potential</h1>
+                <p>Join us to discover a new way of learning and growing. Your journey starts here.</p>
+                <a href="{% url 'signup' %}" class="login-btn">Get Started</a>
+            </div>
+        </main>
 
-      <!-- Signup Form -->
-      <form method="post" id="signup-form" style="display:none;">
-        {% csrf_token %}
-        <h2>Sign Up</h2>
-        <div class="form-group">
-          <label for="id_username_signup">Username</label>
-          <input type="text" name="{{ signup_form.username.name }}" id="id_username_signup" required>
-        </div>
-        <div class="form-group">
-          <label for="id_email_signup">Email</label>
-          <input type="email" name="{{ signup_form.email.name }}" id="id_email_signup" required>
-        </div>
-        <div class="form-group">
-          <label for="id_password1_signup">Password</label>
-          <input type="password" name="{{ signup_form.password1.name }}" id="id_password1_signup" required>
-        </div>
-        <div class="form-group">
-          <label for="id_password2_signup">Confirm Password</label>
-          <input type="password" name="{{ signup_form.password2.name }}" id="id_password2_signup" required>
-        </div>
-        <button type="submit" name="signup_submit">Sign Up</button>
-      </form>
     </div>
-  </div>
 
-  <script>
-    function showLogin() {
-      document.getElementById('login-form').style.display = 'block';
-      document.getElementById('signup-form').style.display = 'none';
-      document.getElementById('login-tab').classList.add('active');
-      document.getElementById('signup-tab').classList.remove('active');
-    }
-    function showSignup() {
-      document.getElementById('login-form').style.display = 'none';
-      document.getElementById('signup-form').style.display = 'block';
-      document.getElementById('login-tab').classList.remove('active');
-      document.getElementById('signup-tab').classList.add('active');
-    }
-  </script>
 </body>
 </html>

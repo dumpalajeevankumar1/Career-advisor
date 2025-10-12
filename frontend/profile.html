@@ -1,0 +1,224 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Profile | Career Advisor</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #eef5ff;
+            color: #333;
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            background: linear-gradient(90deg, #6a85b6 0%, #bac8e0 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .menu-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+        }
+
+        header h1 {
+            font-size: 1.8rem;
+            margin: 0;
+        }
+
+        .profile-btn {
+            background: #fff;
+            border: none;
+            border-radius: 50%;
+            padding: 10px;
+            cursor: pointer;
+        }
+
+        /* Sidebar */
+        .left-sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 260px;
+            height: 100%;
+            background-color: #202123;
+            color: white;
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .left-sidebar.active { transform: translateX(0); }
+
+        .sidebar-nav a {
+            color: #bac8e0;
+            padding: 15px 20px;
+            display: block;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .sidebar-nav a:hover { background-color: #3b3c3f; }
+
+        .main-content {
+            flex: 1;
+            margin: 30px 40px;
+            padding: 30px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            max-width: 1000px;
+            align-self: center;
+        }
+
+        .profile-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .profile-header img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 4px solid #6a85b6;
+        }
+
+        .profile-header h2 {
+            margin-top: 15px;
+            color: #333;
+            font-weight: 700;
+        }
+
+        .profile-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .profile-card {
+            background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%);
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+        }
+
+        .profile-card h4 {
+            margin-bottom: 10px;
+            color: #444;
+        }
+
+        .progress-bar {
+            height: 20px;
+            border-radius: 10px;
+        }
+
+        footer {
+            background-color: #202123;
+            color: #bac8e0;
+            text-align: center;
+            padding: 25px;
+            margin-top: auto;
+        }
+
+        @media (max-width: 768px) {
+            .profile-info {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-left">
+            <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+            <h1>Career Advisor</h1>
+        </div>
+        <button class="profile-btn">
+            <img src="{% static 'images/user-icon.svg' %}" alt="Profile" width="25">
+        </button>
+    </header>
+
+    <div class="left-sidebar" id="sidebar">
+        <div class="sidebar-nav">
+            <a href="{% url 'home' %}">Dashboard</a>
+            <a href="{% url 'quiz_page' %}">Quiz</a>
+            <a href="{% url 'career_guide' %}">Career Guide</a>
+            <a href="#">Learning Plan</a>
+            <a href="#">Settings</a>
+            <a href="#">Logout</a>
+        </div>
+    </div>
+
+    <main class="main-content">
+        <div class="profile-header">
+            <img src="{% static 'images/avatar-default.png' %}" alt="User">
+            <h2>{{ user.username|default:"Student Name" }}</h2>
+            <p>Class: {{ user.profile.class_name|default:"8th Grade" }} | School: {{ user.profile.school|default:"ABC Public School" }}</p>
+        </div>
+
+        <div class="profile-info">
+            <div class="profile-card">
+                <h4>📘 Learning Progress</h4>
+                <p>Current Skill Level: Intermediate</p>
+                <div class="progress mt-3">
+                    <div class="progress-bar bg-success" style="width:70%">70%</div>
+                </div>
+            </div>
+
+            <div class="profile-card">
+                <h4>🎯 Career Goal</h4>
+                <p>{{ user.profile.career_goal|default:"AI Engineer" }}</p>
+                <small>Based on quiz results and interests</small>
+            </div>
+
+            <div class="profile-card">
+                <h4>🧠 Strengths</h4>
+                <ul>
+                    <li>Problem Solving</li>
+                    <li>Logical Thinking</li>
+                    <li>Creativity</li>
+                </ul>
+            </div>
+
+            <div class="profile-card">
+                <h4>📚 Recommended Next Steps</h4>
+                <ul>
+                    <li>Take SkillUp Quiz to explore deeper interests.</li>
+                    <li>Start “Intro to Python” course from Passion Hub.</li>
+                    <li>Check out AI-related learning paths.</li>
+                </ul>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        &copy; <span id="year"></span> Career Advisor | Powered by Django + OpenAI
+    </footer>
+
+    <script>
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('active');
+        }
+
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
